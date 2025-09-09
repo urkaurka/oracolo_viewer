@@ -1,2 +1,6 @@
 *~
-.pyc
+blog/__pycache__
+blog/management/commands/__pycache__
+blog/migrations
+db.sqlite3
+viewer/__pycache__
