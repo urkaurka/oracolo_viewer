@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ripeti stringa</title>
+</head>
+<body>
+    <h1>Ripeti stringa</h1>
+    <form method="post">
+        {% csrf_token %}
+        <input type="text" name="input_text" value="{{ value }}" />
+        <button type="submit">Invia</button>
+    </form>
+    {% if result %}
+        <ul>
+        {% for item in result %}
+            <li>{{ item }}</li>
+        {% endfor %}
+        </ul>
+    {% endif %}
+</body>
+</html>

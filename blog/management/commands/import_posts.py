@@ -1,20 +1,22 @@
-import csv
+import json
+from pathlib import Path
+
 from django.core.management.base import BaseCommand
+
 from blog.models import Post
 
 
 class Command(BaseCommand):
-    help = 'Importa i post da un file CSV con separatore |'
+    help = 'Importa i post da un file json'
 
     def add_arguments(self, parser):
-        parser.add_argument('csv_file', type=str, help='Percorso del file CSV')
+        parser.add_argument('json_file', type=str, help='Percorso del file json')
 
     def handle(self, *args, **options):
-        csv_file = options['csv_file']
-        with open(csv_file, newline='', encoding='utf-8') as f:
-            reader = csv.reader(f, delimiter='|')
-            count = 0
-            for emme, row in enumerate(reader):
-                Post.objects.create(title=row[0], text=row[1], external_id=emme)
-                count += 1
-        self.stdout.write(self.style.SUCCESS(f'Importati {count} post'))
+        json_file = Path(options['json_file'])
+        # Cancella tutti i post esistenti
+        Post.objects.all().delete()
+        data = json.load(json_file.open())
+        for emme, post in enumerate(data):
+            Post.objects.create(title=post['title'], text=post['text'], external_id=emme)
+        self.stdout.write(self.style.SUCCESS(f'Importati {len(data)} post'))
